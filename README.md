@@ -27,6 +27,7 @@ A React + Vite demo app for generating and previewing link metadata (Open Graph 
 - Copy generated meta tags (Open Graph + Twitter Cards) to clipboard
 - Download preview as PNG image
 - Optional CORS proxy toggle for cross-origin requests
+- Toggle to disable the CORS `OPTIONS` preflight request
 - Dark/Light theme support
 
 ## 🚀 Tech Stack and Packages
