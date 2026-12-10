@@ -41,6 +41,7 @@ export function LinkPreviewGenerator() {
     const [customImage, setCustomImage] = useState("");
     const [copied, setCopied] = useState(false);
     const [useCorsProxy, setUseCorsProxy] = useState(true);
+    const [disablePreflight, setDisablePreflight] = useState(false);
     const [downloading, setDownloading] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const previewRef = useRef<HTMLDivElement>(null);
@@ -82,7 +83,8 @@ export function LinkPreviewGenerator() {
             if (useCorsProxy) {
                 const serverResponse = await fetch(`https://proxy.fabian-kleine.dev/api/metadata?url=${encodeURIComponent(url)}`, {
                     method: "POST",
-                    headers: {
+                    // Custom headers make the browser send an OPTIONS preflight first
+                    headers: disablePreflight ? undefined : {
                         "Content-Type": "application/json",
                         "Access-Control-Allow-Origin": "*",
                     },
@@ -110,7 +112,7 @@ export function LinkPreviewGenerator() {
             
             const response = await fetch(url, {
                 method: "GET",
-                headers: {
+                headers: disablePreflight ? undefined : {
                     "Content-Type": "text/html",
                     "Access-Control-Allow-Origin": "*",
                 }
@@ -338,6 +340,18 @@ export function LinkPreviewGenerator() {
                                     id="cors-proxy"
                                     checked={useCorsProxy}
                                     onCheckedChange={setUseCorsProxy}
+                                />
+                            </Field>
+
+                            <Field orientation="horizontal">
+                                <FieldContent>
+                                    <FieldLabel htmlFor="disable-preflight">Disable OPTIONS Preflight</FieldLabel>
+                                    <FieldDescription>Fetch without custom headers</FieldDescription>
+                                </FieldContent>
+                                <Switch
+                                    id="disable-preflight"
+                                    checked={disablePreflight}
+                                    onCheckedChange={setDisablePreflight}
                                 />
                             </Field>
 
